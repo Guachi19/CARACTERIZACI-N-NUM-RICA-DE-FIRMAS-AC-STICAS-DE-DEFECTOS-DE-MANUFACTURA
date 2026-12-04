@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.numba_cache/
+*.nbc
+*.nbi
+*.tmp
+.coverage
+dataset/signals/.checkpoints/

@@ -1,0 +1,65 @@
+{
+  "case": "D00",
+  "material": {
+    "rho_kg_m3": 2700.0,
+    "E_Pa": 69000000000.0,
+    "nu": 0.33,
+    "lambda_Pa": 50353825740.82265,
+    "mu_Pa": 25939849624.06015,
+    "cp_m_s": 6153.394877173357,
+    "cs_m_s": 3099.5728274416897
+  },
+  "grid_shape_zyx": [
+    400,
+    600
+  ],
+  "dx_m": 0.0001,
+  "dz_m": 0.0001,
+  "dt_max_s": 1.149132788161592e-08,
+  "dt_s": 8.043929517131144e-09,
+  "cfl_factor": 0.7,
+  "nt": 3730,
+  "simulated_time_s": 3.0003857098899165e-05,
+  "central_frequency_hz": 2000000.0,
+  "maximum_excitation_frequency_hz": 4000000.0,
+  "shear_points_per_wavelength": 7.7489320686042245,
+  "longitudinal_points_per_wavelength": 15.383487192933393,
+  "boundary_mode": "absorbing",
+  "dtype": "float32",
+  "runtime_s": 7.803311199997552,
+  "estimated_memory_bytes": 86483692,
+  "arrival_diagnostic": {
+    "first_receiver_arrival_s": 1.8943454012843844e-06,
+    "second_receiver_arrival_s": 3.519219163744875e-06,
+    "delay_s": 1.6248737624604907e-06,
+    "receiver_separation_m": 0.009999999999999998,
+    "estimated_onset_speed_m_s": 6154.324250308123
+  },
+  "warnings": [
+    "Shear wavelength has 7.75 points at the configured bandwidth; 10 or more is preferred for better accuracy."
+  ],
+  "outputs": {
+    "wavefields": "results/wavefields/D00_wavefields.npz",
+    "receivers": "dataset/signals/D00_receivers.npz",
+    "energy": "results/validation/D00_energy.csv",
+    "config": "results/validation/D00_config_used.yaml",
+    "figures": [
+      "results/figures/D00_excitation.png",
+      "results/figures/D00_excitation.svg",
+      "results/figures/D00_vx.png",
+      "results/figures/D00_vx.svg",
+      "results/figures/D00_vz.png",
+      "results/figures/D00_vz.svg",
+      "results/figures/D00_speed.png",
+      "results/figures/D00_speed.svg",
+      "results/figures/D00_receivers.png",
+      "results/figures/D00_receivers.svg",
+      "results/figures/D00_snapshots.png",
+      "results/figures/D00_snapshots.svg",
+      "results/figures/D00_energy.png",
+      "results/figures/D00_energy.svg"
+    ]
+  },
+  "energy_units": "J per meter of out-of-plane thickness",
+  "source_units": "Pa/s stress rate, applied as dt times the Ricker wavelet"
+}

@@ -1,0 +1,10 @@
+check,value,units,passed,method
+theoretical_cp,6153.394877173357,m/s,True,Isotropic plane-strain material
+theoretical_cs,3099.5728274416897,m/s,True,Isotropic plane-strain material
+numerical_cp,6154.324250308125,m/s,True,"5% first-break threshold, two receivers"
+relative_cp_error,0.015103421010986324,%,True,Must be <= 5% before FMC
+cfl_dt,8.043929517131144e-09,s,True,CFL checked
+finite_fields,1,boolean,True,D00 float64 reference
+void_interface_reflection_ratio,982.5219397451613,dimensionless,True,Late reflected-window versus early-window difference
+resolution_speed_difference,1.282051282051282,%,True,Two-grid sensitivity only; not convergence proof
+free_boundary_traction,1,boolean,True,sxz outer edges

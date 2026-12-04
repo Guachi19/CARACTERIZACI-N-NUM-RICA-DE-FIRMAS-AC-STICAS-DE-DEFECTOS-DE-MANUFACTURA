@@ -1,0 +1,201 @@
+{
+  "project": "XIII CIMM 2027",
+  "stages": [
+    3,
+    4,
+    5
+  ],
+  "data_origin": "synthetic numerical FDTD; not experimental",
+  "validation": {
+    "case": "D00",
+    "theoretical": {
+      "cp_m_s": 6153.394877173357,
+      "cs_m_s": 3099.5728274416897,
+      "rho_kg_m3": 2700.0,
+      "lambda_Pa": 50353825740.82265,
+      "mu_Pa": 25939849624.06015
+    },
+    "numerical_longitudinal": {
+      "arrival_1_s": 1.9023893308015155e-06,
+      "arrival_2_s": 3.5272630932620063e-06,
+      "distance_m": 0.010000000000000002,
+      "delay_s": 1.6248737624604907e-06,
+      "numerical_cp_m_s": 6154.324250308125,
+      "theoretical_cp_m_s": 6153.394877173357,
+      "relative_error_percent": 0.015103421010986324,
+      "method": "first crossing of 5% of each receiver's own peak in vz"
+    },
+    "cfl": {
+      "stable": true,
+      "dt_max_s": 1.149132788161592e-08,
+      "dt_s": 8.043929517131144e-09,
+      "cfl_factor": 0.7,
+      "nt": 3730,
+      "finite_fields": true
+    },
+    "resolution_sensitivity": {
+      "runs": [
+        {
+          "spacing_mm": 0.2,
+          "arrival_1_s": 1.9385870136286058e-06,
+          "arrival_2_s": 2.566013515964835e-06,
+          "distance_m": 0.003999999999999998,
+          "delay_s": 6.274265023362292e-07,
+          "numerical_cp_m_s": 6375.248710575591,
+          "theoretical_cp_m_s": 6153.394877173357,
+          "relative_error_percent": 3.60538918484207
+        },
+        {
+          "spacing_mm": 0.1,
+          "arrival_1_s": 1.942608978387171e-06,
+          "arrival_2_s": 2.561991551206269e-06,
+          "distance_m": 0.003999999999999998,
+          "delay_s": 6.193825728190981e-07,
+          "numerical_cp_m_s": 6458.044148375274,
+          "theoretical_cp_m_s": 6153.394877173357,
+          "relative_error_percent": 4.950913719710148
+        }
+      ],
+      "relative_speed_difference_percent": 1.282051282051282,
+      "formal_convergence_claim": false
+    },
+    "planar_void_interface": {
+      "passed": true,
+      "geometry": "vertical solid-vacuum half-space interface, staircase aligned to cells",
+      "early_control_difference_m_s": 6.102255426703785e-07,
+      "reflected_window_difference_m_s": 0.000599559983866544,
+      "difference_ratio": 982.5219397451613,
+      "void_normal_stresses_remain_zero": true
+    },
+    "free_boundary": {
+      "passed": true,
+      "shear_traction_zero_on_external_edges": true
+    },
+    "units": {
+      "length": "m internally",
+      "time": "s internally",
+      "stress": "Pa",
+      "velocity": "m/s"
+    },
+    "limitations": [
+      "Only two spatial resolutions were compared; this is sensitivity, not formal convergence.",
+      "The 5% per-trace threshold is a first-break estimate, not a full dispersion analysis.",
+      "Void interfaces are stair-stepped at cell centers; subcell geometry is unresolved."
+    ]
+  },
+  "theoretical_cp_m_s": 6153.394877173357,
+  "theoretical_cs_m_s": 3099.5728274416897,
+  "dt_s": 8.043929517131144e-09,
+  "dt_ns": 8.043929517131144,
+  "nt": 3730,
+  "simulation_time_us": 30.003857098899164,
+  "configured_transducer_count": 8,
+  "transducer_count": 4,
+  "transducer_positions_mm": [
+    [
+      19.5,
+      1.0
+    ],
+    [
+      25.500000000000004,
+      1.0
+    ],
+    [
+      34.5,
+      1.0
+    ],
+    [
+      40.5,
+      1.0
+    ]
+  ],
+  "transducer_positions_m": [
+    [
+      0.0195,
+      0.001
+    ],
+    [
+      0.025500000000000005,
+      0.001
+    ],
+    [
+      0.0345,
+      0.001
+    ],
+    [
+      0.0405,
+      0.001
+    ]
+  ],
+  "transducer_adjacent_spacings_mm": [
+    6.0000000000000036,
+    8.999999999999996,
+    6.0
+  ],
+  "effective_depth_mm": 1.0,
+  "runtime_policy": "reduced to the 4-element emergency array",
+  "pilot_runtime_s": 18.22467840000172,
+  "pilot_warmup_runtime_s": 18.22467840000172,
+  "steady_state_transmitter_runtime_s": 8.253199033333415,
+  "estimated_full_runtime_s": 274.0738484333376,
+  "fmc_runtime_s": 123.79798550000123,
+  "fmc_acquisition_wall_s": 5.853824700003315,
+  "total_pipeline_runtime_s": 142.1904618999979,
+  "summary_refresh_runtime_s": 6.051779499997792,
+  "completed_cases": 4,
+  "fmc_trace_count": 64,
+  "cases": [
+    "D00",
+    "D01",
+    "D02",
+    "D03"
+  ],
+  "fmc_files": {
+    "D00": "dataset/signals/D00_fmc.h5",
+    "D01": "dataset/signals/D01_fmc.h5",
+    "D02": "dataset/signals/D02_fmc.h5",
+    "D03": "dataset/signals/D03_fmc.h5"
+  },
+  "features_csv": "dataset/features.csv",
+  "metadata_csv": "dataset/metadata.csv",
+  "figures": [
+    "results/figures/geometry_comparison.png",
+    "results/figures/velocity_validation.png",
+    "results/figures/ascan_comparison.png",
+    "results/figures/residual_signals.png",
+    "results/figures/spectral_comparison.png",
+    "results/figures/bscan_comparison.png",
+    "results/figures/fmc_comparison.png",
+    "results/figures/feature_comparison.png",
+    "results/figures/transducer_layout.png"
+  ],
+  "features_summary": {
+    "D00": {
+      "mean_raw_peak_m_s": 4.7932681269458044e-05,
+      "mean_residual_energy_ratio": null,
+      "maximum_residual_peak_m_s": null
+    },
+    "D01": {
+      "mean_raw_peak_m_s": 5.4072177363195806e-05,
+      "mean_residual_energy_ratio": 8.917388967187426,
+      "maximum_residual_peak_m_s": 2.0070772734470665e-05
+    },
+    "D02": {
+      "mean_raw_peak_m_s": 4.824716087625802e-05,
+      "mean_residual_energy_ratio": 0.9786514701333369,
+      "maximum_residual_peak_m_s": 1.1235141755605582e-05
+    },
+    "D03": {
+      "mean_raw_peak_m_s": 6.785318373658811e-05,
+      "mean_residual_energy_ratio": 77.60391738561403,
+      "maximum_residual_peak_m_s": 4.777522190124728e-05
+    }
+  },
+  "signal_energy_note": "Integral of vz^2 dt (m^2/s), not mechanical energy in joules.",
+  "limitations": [
+    "Stair-stepped solid-vacuum interfaces use cell-center masks and are not subcell accurate.",
+    "The sponge layer is not a perfectly matched layer.",
+    "Two-grid sensitivity is not a formal convergence study.",
+    "No experimental validation, TFM, or defect classification was performed."
+  ]
+}

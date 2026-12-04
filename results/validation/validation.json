@@ -1,0 +1,77 @@
+{
+  "case": "D00",
+  "theoretical": {
+    "cp_m_s": 6153.394877173357,
+    "cs_m_s": 3099.5728274416897,
+    "rho_kg_m3": 2700.0,
+    "lambda_Pa": 50353825740.82265,
+    "mu_Pa": 25939849624.06015
+  },
+  "numerical_longitudinal": {
+    "arrival_1_s": 1.9023893308015155e-06,
+    "arrival_2_s": 3.5272630932620063e-06,
+    "distance_m": 0.010000000000000002,
+    "delay_s": 1.6248737624604907e-06,
+    "numerical_cp_m_s": 6154.324250308125,
+    "theoretical_cp_m_s": 6153.394877173357,
+    "relative_error_percent": 0.015103421010986324,
+    "method": "first crossing of 5% of each receiver's own peak in vz"
+  },
+  "cfl": {
+    "stable": true,
+    "dt_max_s": 1.149132788161592e-08,
+    "dt_s": 8.043929517131144e-09,
+    "cfl_factor": 0.7,
+    "nt": 3730,
+    "finite_fields": true
+  },
+  "resolution_sensitivity": {
+    "runs": [
+      {
+        "spacing_mm": 0.2,
+        "arrival_1_s": 1.9385870136286058e-06,
+        "arrival_2_s": 2.566013515964835e-06,
+        "distance_m": 0.003999999999999998,
+        "delay_s": 6.274265023362292e-07,
+        "numerical_cp_m_s": 6375.248710575591,
+        "theoretical_cp_m_s": 6153.394877173357,
+        "relative_error_percent": 3.60538918484207
+      },
+      {
+        "spacing_mm": 0.1,
+        "arrival_1_s": 1.942608978387171e-06,
+        "arrival_2_s": 2.561991551206269e-06,
+        "distance_m": 0.003999999999999998,
+        "delay_s": 6.193825728190981e-07,
+        "numerical_cp_m_s": 6458.044148375274,
+        "theoretical_cp_m_s": 6153.394877173357,
+        "relative_error_percent": 4.950913719710148
+      }
+    ],
+    "relative_speed_difference_percent": 1.282051282051282,
+    "formal_convergence_claim": false
+  },
+  "planar_void_interface": {
+    "passed": true,
+    "geometry": "vertical solid-vacuum half-space interface, staircase aligned to cells",
+    "early_control_difference_m_s": 6.102255426703785e-07,
+    "reflected_window_difference_m_s": 0.000599559983866544,
+    "difference_ratio": 982.5219397451613,
+    "void_normal_stresses_remain_zero": true
+  },
+  "free_boundary": {
+    "passed": true,
+    "shear_traction_zero_on_external_edges": true
+  },
+  "units": {
+    "length": "m internally",
+    "time": "s internally",
+    "stress": "Pa",
+    "velocity": "m/s"
+  },
+  "limitations": [
+    "Only two spatial resolutions were compared; this is sensitivity, not formal convergence.",
+    "The 5% per-trace threshold is a first-break estimate, not a full dispersion analysis.",
+    "Void interfaces are stair-stepped at cell centers; subcell geometry is unresolved."
+  ]
+}

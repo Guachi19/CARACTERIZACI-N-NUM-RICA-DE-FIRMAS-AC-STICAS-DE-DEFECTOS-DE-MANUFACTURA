@@ -1,0 +1,71 @@
+domain:
+  width_mm: 60.0
+  depth_mm: 40.0
+  dx_mm: 0.1
+  dz_mm: 0.1
+
+material:
+  name: aluminum
+  rho_kg_m3: 2700.0
+  E_Pa: 6.9e10
+  nu: 0.33
+
+specimens:
+  - id: D00
+    defect_type: homogeneous
+  - id: D01
+    defect_type: pore
+    diameter_mm: 6.0
+    center_x_mm: 30.0
+    center_z_mm: 20.0
+  - id: D02
+    defect_type: crack
+    length_mm: 10.0
+    opening_mm: 0.5
+    center_x_mm: 30.0
+    center_z_mm: 20.0
+    orientation_deg: 45.0
+  - id: D03
+    defect_type: delamination
+    length_mm: 15.0
+    opening_mm: 0.5
+    center_x_mm: 30.0
+    center_z_mm: 20.0
+    orientation_deg: 0.0
+
+output:
+  dataset_root: dataset
+  figures_root: results/figures
+  wavefields_root: results/wavefields
+  animations_root: results/animations
+  validation_root: results/validation
+
+solver:
+  dtype: float32
+  cfl_factor: 0.7
+  simulation_time_us: 30.0
+  bandwidth_factor: 2.0
+  minimum_points_per_wavelength: 6.0
+  preferred_points_per_wavelength: 10.0
+  snapshot_interval: 50
+  energy_interval: 10
+  show_progress: true
+  generate_animation: false
+
+excitation:
+  type: isotropic_stress_rate
+  frequency_mhz: 2.0
+  amplitude_pa_per_s: 1.0e12
+  sigma_mm: 0.5
+  x_mm: 30.0
+  z_mm: 5.0
+  t0_cycles: 1.5
+
+boundaries:
+  mode: absorbing
+  sponge_cells: 30
+  reflection_target: 0.001
+
+receivers:
+  - {x_mm: 30.0, z_mm: 15.0}
+  - {x_mm: 30.0, z_mm: 25.0}
