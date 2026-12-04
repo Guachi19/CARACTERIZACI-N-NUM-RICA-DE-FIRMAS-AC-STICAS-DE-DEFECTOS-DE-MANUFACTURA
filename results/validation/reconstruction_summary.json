@@ -1,0 +1,175 @@
+{
+  "stage": 6,
+  "data_source": "existing FMC HDF5 files; no FDTD or FMC acquisition executed",
+  "cases": [
+    "D00",
+    "D01",
+    "D02",
+    "D03"
+  ],
+  "transducer_count": 4,
+  "fmc_shape": [
+    4,
+    4,
+    3730
+  ],
+  "tfm_shape_zyx": [
+    400,
+    600
+  ],
+  "cp_m_s": 6153.394877173357,
+  "cs_m_s": 3099.5728274416897,
+  "dt_s": 8.043929517131144e-09,
+  "source_time_offset_s": 9.005519886308267e-07,
+  "common_amplitude_reference_m_s": 1.624300328952217e-05,
+  "roi_pixel_count": 150000,
+  "roi_area_mm2": 1500.0,
+  "reconstruction_files": {
+    "D00": "dataset/reconstructions/D00_tfm.h5",
+    "D01": "dataset/reconstructions/D01_tfm.h5",
+    "D02": "dataset/reconstructions/D02_tfm.h5",
+    "D03": "dataset/reconstructions/D03_tfm.h5"
+  },
+  "parameters": {
+    "method": "coherent P-P Total Focusing Method",
+    "raw_image_definition": "abs(coherent sum of analytic traces) / number of Tx-Rx pairs",
+    "signed_image_dataset": "tfm_raw_coherent or tfm_residual_coherent",
+    "travel_time": "(distance_tx + distance_rx) / cp + source_time_offset",
+    "interpolation": "linear in the recorded time coordinate",
+    "source_time_offset_s": 9.005519886308267e-07,
+    "source_time_offset_calibration": {
+      "method": "median D00 off-diagonal analytic-envelope peak minus direct P-P travel time",
+      "source_t0_s": 7.5e-07,
+      "sample_time_origin_s": 4.021964758565572e-09,
+      "velocity_sample_stagger_s": 4.021964758565572e-09,
+      "pairs_used": 12,
+      "pair_calibrations": [
+        {
+          "tx": 1,
+          "rx": 2,
+          "distance_m": 0.006000000000000005,
+          "geometric_travel_time_s": 9.750715043914401e-07,
+          "envelope_peak_time_s": 1.870213612732991e-06,
+          "offset_s": 8.951421083415508e-07
+        },
+        {
+          "tx": 1,
+          "rx": 3,
+          "distance_m": 0.015000000000000003,
+          "geometric_travel_time_s": 2.4376787609785983e-06,
+          "envelope_peak_time_s": 3.34225271436799e-06,
+          "offset_s": 9.045739533893917e-07
+        },
+        {
+          "tx": 1,
+          "rx": 4,
+          "distance_m": 0.021,
+          "geometric_travel_time_s": 3.4127502653700374e-06,
+          "envelope_peak_time_s": 4.315568185940859e-06,
+          "offset_s": 9.028179205708213e-07
+        },
+        {
+          "tx": 2,
+          "rx": 1,
+          "distance_m": 0.006000000000000005,
+          "geometric_travel_time_s": 9.750715043914401e-07,
+          "envelope_peak_time_s": 1.870213612732991e-06,
+          "offset_s": 8.951421083415508e-07
+        },
+        {
+          "tx": 2,
+          "rx": 3,
+          "distance_m": 0.008999999999999998,
+          "geometric_travel_time_s": 1.4626072565871584e-06,
+          "envelope_peak_time_s": 2.3608933132779906e-06,
+          "offset_s": 8.982860566908322e-07
+        },
+        {
+          "tx": 2,
+          "rx": 4,
+          "distance_m": 0.014999999999999996,
+          "geometric_travel_time_s": 2.4376787609785975e-06,
+          "envelope_peak_time_s": 3.34225271436799e-06,
+          "offset_s": 9.045739533893925e-07
+        },
+        {
+          "tx": 3,
+          "rx": 1,
+          "distance_m": 0.015000000000000003,
+          "geometric_travel_time_s": 2.4376787609785983e-06,
+          "envelope_peak_time_s": 3.34225271436799e-06,
+          "offset_s": 9.045739533893917e-07
+        },
+        {
+          "tx": 3,
+          "rx": 2,
+          "distance_m": 0.008999999999999998,
+          "geometric_travel_time_s": 1.4626072565871584e-06,
+          "envelope_peak_time_s": 2.3608933132779906e-06,
+          "offset_s": 8.982860566908322e-07
+        },
+        {
+          "tx": 3,
+          "rx": 4,
+          "distance_m": 0.005999999999999998,
+          "geometric_travel_time_s": 9.750715043914389e-07,
+          "envelope_peak_time_s": 1.870213612732991e-06,
+          "offset_s": 8.95142108341552e-07
+        },
+        {
+          "tx": 4,
+          "rx": 1,
+          "distance_m": 0.021,
+          "geometric_travel_time_s": 3.4127502653700374e-06,
+          "envelope_peak_time_s": 4.315568185940859e-06,
+          "offset_s": 9.028179205708213e-07
+        },
+        {
+          "tx": 4,
+          "rx": 2,
+          "distance_m": 0.014999999999999996,
+          "geometric_travel_time_s": 2.4376787609785975e-06,
+          "envelope_peak_time_s": 3.34225271436799e-06,
+          "offset_s": 9.045739533893925e-07
+        },
+        {
+          "tx": 4,
+          "rx": 3,
+          "distance_m": 0.005999999999999998,
+          "geometric_travel_time_s": 9.750715043914389e-07,
+          "envelope_peak_time_s": 1.870213612732991e-06,
+          "offset_s": 8.95142108341552e-07
+        }
+      ],
+      "gate_half_width_s": 2.5e-07,
+      "defect_geometry_used": false
+    },
+    "source_t0_s": 7.5e-07,
+    "sample_velocity_stagger_s": 4.021964758565572e-09,
+    "velocity_model": "constant isotropic cp from D00 metadata",
+    "resolution_m": {
+      "dx": 0.0001,
+      "dz": 0.0001
+    },
+    "roi_margins_mm": {
+      "x_min_mm": 5.0,
+      "x_max_mm": 55.0,
+      "z_min_mm": 5.0,
+      "z_max_mm": 35.0
+    },
+    "roi_independent_of_ground_truth": true,
+    "common_amplitude_reference_m_s": 1.624300328952217e-05,
+    "db_equation": "20*log10(max(image/common_reference, epsilon))",
+    "db_epsilon": 1e-12,
+    "display_dynamic_range_db": 40.0,
+    "fmc_pair_count": 16,
+    "input_transducer_count": 4,
+    "ground_truth_used_for_reconstruction": false
+  },
+  "limitations": [
+    "The P-P travel-time model uses constant cp and does not model mode conversion.",
+    "The effective timing offset is calibrated from D00 direct-path data.",
+    "Four surface transducers provide limited aperture and spatial sampling.",
+    "The residual image assumes a perfectly known healthy control."
+  ]
+}

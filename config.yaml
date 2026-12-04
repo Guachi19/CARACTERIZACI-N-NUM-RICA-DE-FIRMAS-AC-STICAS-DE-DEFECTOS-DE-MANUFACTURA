@@ -81,3 +81,21 @@ acquisition:
   emergency_count: 4
   arrival_threshold_fraction: 0.05
   show_progress: true
+
+reconstruction:
+  method: tfm_pp
+  resolution_mm: 0.1
+  roi:
+    x_min_mm: 5.0
+    x_max_mm: 55.0
+    z_min_mm: 5.0
+    z_max_mm: 35.0
+  primary_threshold_db: -6.0
+  thresholds_db: [-3.0, -6.0, -12.0, -20.0]
+  dynamic_range_db: 40.0
+  db_epsilon: 1.0e-12
+  robustness:
+    enabled: true
+    seed: 2027
+    snr_db: [20.0, 10.0]
+    cp_factors: [0.98, 1.02]

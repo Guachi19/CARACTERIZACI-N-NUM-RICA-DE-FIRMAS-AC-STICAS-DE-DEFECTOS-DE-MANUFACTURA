@@ -125,4 +125,47 @@ Cada `dataset/signals/<ID>_fmc.h5` contiene `fmc_raw`, `fmc_residual` (excepto D
 
 Se exportan `ascan_comparison.png`, `residual_signals.png`, `spectral_comparison.png`, `bscan_comparison.png`, `fmc_comparison.png`, `feature_comparison.png` y `geometry_comparison.png` a 300 dpi en `results/figures/`; `velocity_validation.png` se genera en etapa 3. `results/validation/validation.csv/json`, `results/summary.json` y `results/summary.md` documentan la salida. Las características temporales usan el registro completo de 30 µs, sin compuertas/gates arbitrarios; el tiempo de llegada usa el primer cruce del umbral relativo configurado. El resumen informa los valores medidos por la ejecución y no genera datos acústicos inventados.
 
-La característica `signal_energy_m2_s = integral(vz^2 dt)` es una métrica de energía de señal, no la energía mecánica en joules. Los receptores son diagnósticos sintéticos, no adquisición experimental. El sponge no es una PML; interfaces escalonadas tienen error geométrico y pueden alterar la dispersión/reflexión. No se implementan TFM, clasificación, reconstrucción ni validación experimental en estas etapas.
+La característica `signal_energy_m2_s = integral(vz^2 dt)` es una métrica de energía de señal, no la energía mecánica en joules. Los receptores son diagnósticos sintéticos, no adquisición experimental. El sponge no es una PML; interfaces escalonadas tienen error geométrico y pueden alterar la dispersión/reflexión.
+
+## Etapas 6–8: TFM, evaluación cuantitativa y figuras
+
+Ejecuta cada fase posterior a la adquisición, o el flujo completo de postproceso:
+
+```powershell
+python main.py --stage 6 --config config.yaml
+python main.py --stage 7 --config config.yaml
+python main.py --stage 8 --config config.yaml
+python main.py --stage 6-8 --config config.yaml
+```
+
+Estas etapas **solo leen** los HDF5 FMC y características existentes; no vuelven a ejecutar FDTD/FMC ni cambian los archivos originales. Las cuatro adquisiciones se verifican para confirmar que sus posiciones, velocidades, discretización y vector temporal sean compatibles antes de reconstruir.
+
+### TFM y sincronización
+
+Se implementa TFM P–P de velocidad constante:
+
+`tau(x,z,tx,rx) = (|r-r_tx| + |r-r_rx|)/cp + t_offset`.
+
+Los valores se interpolan linealmente en el vector temporal guardado. `tfm_raw_coherent` conserva el promedio de la suma coherente de las trazas reales; `tfm_raw` es la magnitud de la suma coherente de trazas analíticas. Para defectos, `tfm_residual_coherent` y `tfm_residual` se calculan análogamente a partir de `FMC_defecto - FMC_D00`. Las imágenes `*_db` usan `20 log10(max(I/Iref, epsilon))`, con una referencia de amplitud común en la ROI para todos los casos y modalidades. El intervalo de visualización se configura con `reconstruction.dynamic_range_db`.
+
+El tiempo efectivo se calibra **solo con D00**: para cada par Tx≠Rx se busca el máximo de la envolvente analítica en una ventana alrededor del recorrido P directo, se resta el tiempo geométrico `distancia/cp` y se toma la mediana. Se registra también `t0` configurado y el desfase de muestreo de velocidad de medio paso. No se consulta la ground truth de defectos para sincronizar, formar la imagen ni seleccionar la ROI. El offset representa el retardo efectivo del pulso/cadena y queda guardado en cada reconstrucción junto al detalle de pares usados.
+
+La ROI común inicial es `x=5–55 mm`, `z=5–35 mm`, para excluir márgenes externos y la región inmediata al arreglo; puede editarse en `config.yaml`. Se guardan imágenes de dominio completo además de la máscara ROI. Este recorte es una decisión física/visual previa a la evaluación, no se centra en el defecto.
+
+### Métricas y robustez
+
+`results/validation/reconstruction_metrics.csv` informa coordenadas del máximo TFM, distancia al centroide y al contorno de la ground truth, área y centroide segmentados, dimensiones, orientación PCA cuando es interpretable, IoU, Dice y distancia media simétrica entre contornos. La segmentación usa umbrales relativos configurables por imagen; `threshold_sensitivity.csv` conserva los resultados a −3, −6, −12 y −20 dB. Por ello, las métricas de segmentación no comparan amplitudes absolutas. Si una segmentación está vacía, IoU/Dice quedan indefinidos (N/D), no se reportan como cero. D00 no tiene residual: D00−D00 no se presenta como validación independiente.
+
+`acoustic_metrics.csv` reutiliza `dataset/features.csv` para promediar amplitud, RMS, energía de señal, frecuencias y llegada, además de sumar la energía residual respecto a la energía de control. La integral `∫vz²dt` tiene unidades m²/s y **no** es energía mecánica en joules. La etapa de robustez no vuelve a simular ondas: aplica ruido blanco independiente a las trazas FMC de D01 para SNR nominal de 20 y 10 dB y repite la reconstrucción con `cp` perturbada ±2%; las semillas se fijan en YAML.
+
+### Artefactos de etapas 6–8
+
+- `dataset/reconstructions/D00_tfm.h5` … `D03_tfm.h5`: imágenes firmadas y analíticas raw/residuales, imágenes dB, coordenadas SI, vector temporal, posiciones, `cp/cs`, `dx/dz/dt`, frecuencia, ruta al FMC de origen, ROI, máscara, parámetros y offset temporal. D00 no contiene datasets residuales.
+- `results/validation/reconstruction_summary.json`: método, sincronización y referencia de amplitud compartida.
+- `results/validation/quantitative_metrics.json`, `reconstruction_metrics.csv`, `threshold_sensitivity.csv`, `acoustic_metrics.csv` y `robustness.csv`.
+- `results/figures/paper_main_figure.{png,svg,pdf}` y `paper_abstract_figure.{png,svg,pdf}`, además de comparaciones TFM, localización, segmentación, umbrales, A-scan, residual, espectro, B-scan y matriz FMC. Los PNG se exportan a 300 dpi.
+- `results/paper_metrics.csv`, `results/paper_results.json` y `results/paper_results.md`: tabla compacta, resultados y dos párrafos de interpretación científica basados en las métricas ejecutadas.
+
+### Limitaciones de interpretación
+
+La TFM actual es una reconstrucción de tiempos de vuelo P–P con `cp` homogénea: no modela ondas S, conversión modal, anisotropía, pérdidas calibradas, dispersión ni trayectorias múltiples. El arreglo disponible contiene cuatro elementos y apertura limitada. Las imágenes residuales requieren un control sano conocido y perfectamente alineado; no representan una inspección independiente sin referencia. Las métricas cuantifican solo estas geometrías idealizadas y no demuestran clasificación ni validez experimental. No se implementan todavía reconstrucción full-wave, clasificación ni etapa 9.
